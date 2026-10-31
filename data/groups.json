@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "leafy-greens-and-salad-crops",
+    "name": "Leafy greens & salad crops",
+    "count": 246,
+    "speciesCount": 32,
+    "description": "Tender leaves and shoots valued for fresh salads, quick cooking and diverse mineral and pigment profiles.",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=84",
+    "examples": [
+      "Spinach",
+      "Lettuce",
+      "Kale",
+      "Collard greens",
+      "Swiss chard",
+      "Beet greens"
+    ]
+  },
+  {
+    "slug": "roots-tubers-and-bulbs",
+    "name": "Roots, tubers & bulbs",
+    "count": 335,
+    "speciesCount": 40,
+    "description": "Underground storage organs and layered bulbs with varied starch, fibre, pungency and storage characteristics.",
+    "image": "https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=1200&q=84",
+    "examples": [
+      "Carrot",
+      "Potato",
+      "Sweet potato",
+      "Cassava",
+      "Taro",
+      "Yam"
+    ]
+  },
+  {
+    "slug": "brassicas-and-cole-crops",
+    "name": "Brassicas & cole crops",
+    "count": 121,
+    "speciesCount": 15,
+    "description": "Members of the mustard family with diverse leaves, buds, stems and heads, often noted for sulfur-containing compounds.",
+    "image": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=1200&q=84",
+    "examples": [
+      "Cabbage",
+      "Red cabbage",
+      "Savoy cabbage",
+      "Broccoli",
+      "Cauliflower",
+      "Brussels sprouts"
+    ]
+  },
+  {
+    "slug": "fruiting-vegetables",
+    "name": "Fruiting vegetables",
+    "count": 157,
+    "speciesCount": 17,
+    "description": "Culinary vegetables whose edible parts develop from flowers, including tomatoes, peppers and other botanically fruiting crops.",
+    "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=1200&q=84",
+    "examples": [
+      "Tomato",
+      "Eggplant",
+      "Bell pepper",
+      "Chili pepper",
+      "Tomatillo",
+      "Cape gooseberry"
+    ]
+  },
+  {
+    "slug": "legumes-and-pods",
+    "name": "Legumes & pods",
+    "count": 145,
+    "speciesCount": 18,
+    "description": "Pods, immature seeds and shoots from nitrogen-fixing legume crops, with important roles in crop rotations and food systems.",
+    "image": "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=1200&q=84",
+    "examples": [
+      "Green bean",
+      "Yardlong bean",
+      "Garden pea",
+      "Snow pea",
+      "Sugar snap pea",
+      "Fava bean"
+    ]
+  },
+  {
+    "slug": "gourds-and-cucurbits",
+    "name": "Gourds & cucurbits",
+    "count": 179,
+    "speciesCount": 21,
+    "description": "Vining crops with sprawling or climbing growth, distinctive pollination biology and a wide range of tender and mature fruits.",
+    "image": "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=1200&q=84",
+    "examples": [
+      "Cucumber",
+      "Zucchini",
+      "Yellow summer squash",
+      "Pumpkin",
+      "Butternut squash",
+      "Acorn squash"
+    ]
+  },
+  {
+    "slug": "stems-shoots-and-flower-vegetables",
+    "name": "Stems, shoots & flower vegetables",
+    "count": 102,
+    "speciesCount": 13,
+    "description": "Crops grown for crisp stems, shoots, buds, blossoms and other tender plant structures.",
+    "image": "https://images.unsplash.com/photo-1597362925123-77861d3fbac7?auto=format&fit=crop&w=1200&q=84",
+    "examples": [
+      "Asparagus",
+      "Celery",
+      "Rhubarb",
+      "Globe artichoke",
+      "Cardoon",
+      "Banana blossom"
+    ]
+  },
+  {
+    "slug": "edible-fungi-and-specialty-crops",
+    "name": "Edible fungi & specialty crops",
+    "count": 98,
+    "speciesCount": 14,
+    "description": "Edible cultivated fungi and distinctive specialty crops; fungi are biologically separate from plants but often appear in vegetable cooking.",
+    "image": "https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=1200&q=84",
+    "examples": [
+      "Button mushroom",
+      "Cremini mushroom",
+      "Portobello mushroom",
+      "Shiitake mushroom",
+      "Oyster mushroom",
+      "King oyster mushroom"
+    ]
+  },
+  {
+    "slug": "traditional-and-regional-vegetables",
+    "name": "Traditional & regional vegetables",
+    "count": 140,
+    "speciesCount": 20,
+    "description": "Regional greens, pods, shoots and tubers that connect local food knowledge with climate, cultivation and biodiversity.",
+    "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=84",
+    "examples": [
+      "Drumstick pods",
+      "Taro corm",
+      "Poi taro",
+      "Kangkong",
+      "Malanga",
+      "Yautia"
+    ]
+  }
+]

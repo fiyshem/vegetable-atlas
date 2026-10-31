@@ -1,0 +1,583 @@
+/*
+ * Vegetable Atlas — Market Garden / Field Journal design system
+ * A visual identity distinct from the Fruit Atlas: field greens, seed-paper
+ * neutrals, harvest gold and tomato-rust accents; squared editorial geometry.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --plum: #173d32;
+  --plum-2: #285646;
+  --berry: #5b7f3b;
+  --berry-dark: #365a2f;
+  --mango: #e7b849;
+  --mango-pale: #f3e7b9;
+  --leaf: #4d7a43;
+  --leaf-dark: #173d32;
+  --leaf-pale: #e2ead8;
+  --orange: #d45f37;
+  --cream: #f3f1e6;
+  --paper: #fffef7;
+  --pale-rose: #e9eee2;
+  --pale-peach: #f1e8d1;
+  --mist: #e6eadd;
+  --ink: #202f28;
+  --muted: #667067;
+  --line: #d7dfd0;
+  --line-strong: #b9c8b2;
+  --white: #fffef9;
+  --shadow: 0 18px 40px rgba(24, 52, 39, .10);
+  --shadow-small: 0 6px 18px rgba(24, 52, 39, .08);
+  --radius: 4px;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Manrope', 'Segoe UI', Arial, sans-serif;
+  --veg-forest: #173d32;
+  --veg-fern: #426b3f;
+  --veg-celery: #dce7c9;
+  --veg-seed: #f3f1e6;
+  --veg-corn: #e7b849;
+  --veg-tomato: #d45f37;
+  --veg-soil: #6d5943;
+  --veg-content-width: 1600px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body {
+  background: var(--veg-seed);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--veg-corn); color: var(--veg-forest); }
+a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+button, input, select, textarea { font-family: var(--sans); }
+:focus-visible { outline: 3px solid var(--veg-tomato); outline-offset: 3px; }
+.skip-link { background: var(--paper); color: var(--veg-forest); border-radius: 2px; }
+
+/* Header: light seed-paper navigation with a simple field-mark. */
+.topbar {
+  height: 78px;
+  padding: 0 clamp(18px, 2.8vw, 42px);
+  gap: clamp(12px, 1.7vw, 26px);
+  color: var(--veg-forest);
+  background: #fbfaf2;
+  border-bottom: 3px solid var(--veg-corn);
+  box-shadow: 0 4px 14px rgba(29, 56, 38, .045);
+}
+.menu-toggle {
+  width: 42px; height: 42px; flex: 0 0 42px;
+  border: 1px solid #bccab4; border-radius: 3px;
+  color: var(--veg-forest); background: #edf1e4;
+}
+.menu-toggle:hover { background: var(--veg-celery); border-color: var(--veg-fern); }
+.menu-lines { width: 18px; gap: 5px; }
+.menu-lines i { height: 2px; border-radius: 0; background: currentColor; }
+.brand-lockup { min-width: 205px; gap: 11px; }
+.brand-mark {
+  width: 39px; height: 39px; border-radius: 2px;
+  transform: none; background: var(--veg-forest); color: var(--veg-corn);
+  font-family: var(--serif); font-size: 26px; font-weight: 600;
+  border-bottom: 4px solid var(--veg-tomato);
+}
+.brand-words strong { color: var(--veg-forest); font-size: 13px; letter-spacing: .12em; font-weight: 800; }
+.brand-words small { color: #718070; font-size: 10px; letter-spacing: .02em; margin-top: 4px; }
+.topbar-links { gap: clamp(12px, 1.8vw, 26px); }
+.topbar-link, .topbar-dropdown > summary {
+  color: #46564b; font-size: 12px; font-weight: 700;
+  height: 100%; display: inline-flex; align-items: center;
+  border-bottom: 3px solid transparent; padding-top: 3px;
+}
+.topbar-link:hover, .topbar-dropdown > summary:hover { color: var(--veg-tomato); }
+.topbar-link.active { color: var(--veg-forest); border-bottom-color: var(--veg-tomato); }
+.topbar-dropdown > summary:after { color: var(--veg-fern); }
+.dropdown-panel { top: 68px; border: 1px solid var(--line-strong); border-radius: 3px; box-shadow: var(--shadow); }
+.dropdown-panel a:hover { background: var(--veg-celery); color: var(--veg-forest); }
+.topbar-search {
+  height: 40px; width: clamp(180px, 18vw, 255px); min-width: 170px;
+  border: 1px solid #cbd5c3; border-radius: 3px; background: #f2f4e9;
+}
+.topbar-search input { padding: 0 11px; color: var(--veg-forest); font-size: 12px; }
+.topbar-search input::placeholder { color: #829080; }
+.topbar-search button { padding: 0 13px; background: var(--veg-forest); color: #fffef6; font-size: 11px; }
+.topbar-search button:hover { background: var(--veg-tomato); color: white; }
+
+/* Sidebar: seed-catalogue index, squared groups and plain links. */
+.app-frame { grid-template-columns: 250px minmax(0, 1fr); min-height: calc(100vh - 78px); }
+.sidebar {
+  width: 250px; padding: 24px 16px 25px;
+  color: var(--veg-forest); background: #e8edde;
+  border-right: 1px solid #cbd6bf;
+}
+.sidebar-intro { padding: 2px 8px 16px; }
+.sidebar-simple-intro { border-bottom: 1px solid #cbd6bf; margin-bottom: 8px; }
+.eyebrow { color: var(--veg-fern); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.sidebar-intro p { color: #5c6c5b; font-size: 12px; }
+.sidebar-group { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid #d2ddc8; }
+.sidebar-group > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center;
+  justify-content: space-between; gap: 12px; min-height: 39px;
+  padding: 9px 8px; color: #2b4936; font-size: 10px;
+  font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+}
+.sidebar-group > summary::-webkit-details-marker { display: none; }
+.sidebar-group > summary:hover, .sidebar-group[open] > summary { background: #dbe5ce; color: var(--veg-forest); }
+.sidebar-chevron { color: var(--veg-tomato); transition: transform .2s ease; }
+.sidebar-group[open] .sidebar-chevron { transform: rotate(180deg); }
+.sidebar-group nav { display: grid; gap: 2px; padding: 3px 0 7px; }
+.sidebar .side-link, .side-link {
+  min-height: 34px; padding: 7px 10px; border-radius: 2px;
+  border-left: 3px solid transparent; color: #536451;
+  font-size: 12px; line-height: 1.4; white-space: normal;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.sidebar .side-link:hover, .side-link:hover { background: #f7f8ef; color: var(--veg-forest); }
+.sidebar .side-link.active, .side-link.active {
+  background: #fffdf4; color: var(--veg-forest); font-weight: 800;
+  border-left-color: var(--veg-tomato); padding-left: 10px;
+}
+.sidebar-learning-simple { margin: 6px 0 13px; background: var(--veg-forest); color: #fffef7 !important; font-weight: 800; }
+.sidebar-learning-simple:hover { background: var(--veg-fern) !important; color: white !important; }
+.sidebar-bottom-note { margin-top: 20px; padding: 14px 8px 0; border-top: 1px solid #cbd6bf; }
+.sidebar-bottom-note span { color: #71816c; font-size: 9px; font-weight: 800; letter-spacing: .11em; }
+.sidebar-scrim { background: rgba(17, 42, 31, .52); }
+.main-content, .content-column { min-width: 0; background: var(--veg-seed); }
+.sidebar-hidden .app-frame { grid-template-columns: 0 minmax(0, 1fr); }
+
+/* Editorial home hero: open seed-paper, squared image and field labels. */
+.home-hero {
+  min-height: 0; grid-template-columns: minmax(0, 1.02fr) minmax(360px, .98fr);
+  background: #e6eadb; color: var(--veg-forest); border-bottom: 1px solid #cbd6bf;
+}
+.hero-copy { padding: clamp(38px, 4.5vw, 70px) clamp(28px, 4.5vw, 70px); }
+.hero-copy .eyebrow-light { color: var(--veg-fern) !important; }
+.eyebrow-light { color: #e0bd54; }
+.eyebrow-light > span { width: 8px; height: 8px; border-radius: 0; background: var(--veg-tomato); }
+.hero-copy h1 {
+  color: var(--veg-forest); font: 600 clamp(48px, 5.1vw, 76px)/.99 var(--serif);
+  letter-spacing: -.045em; margin: 18px 0 17px;
+}
+.hero-copy h1 em { color: var(--veg-tomato) !important; font-style: italic; }
+.hero-deck { color: #536558; font-size: 14px; line-height: 1.8; max-width: 590px; }
+.hero-search { border: 1px solid #c8d3bf; border-radius: 3px; padding: 4px; background: #fffef7; box-shadow: 0 7px 18px rgba(30, 61, 42, .07); }
+.hero-search input { color: var(--veg-forest); font-size: 13px; padding: 12px 13px; }
+.hero-search input::placeholder { color: #889487; }
+.hero-search button { border-radius: 2px; background: var(--veg-forest); color: white; padding: 0 16px; font-size: 11px; }
+.hero-search button:hover { background: var(--veg-tomato); }
+.hero-quicklinks { gap: 11px; font-size: 10px; }
+.hero-quicklinks > span { color: #788878; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; }
+.hero-quicklinks a { color: var(--veg-forest); border-bottom: 1px solid #a9baa1; font-weight: 700; }
+.hero-quicklinks a:hover { color: var(--veg-tomato); border-color: var(--veg-tomato); }
+.hero-visual { min-height: 390px; max-height: 440px; padding: 0; background: var(--veg-forest); }
+.hero-photo-frame { border-radius: 0; background: #a6b58e; }
+.hero-photo-frame:after { background: linear-gradient(0deg, rgba(14, 37, 27, .58), transparent 43%); }
+.hero-photo-frame img { height: 100%; min-height: 390px; max-height: 440px; filter: saturate(1.03) contrast(1.02); }
+.hero-photo-caption { left: 24px; bottom: 22px; font-size: 9px; letter-spacing: .17em; }
+.caption-rule { width: 29px; height: 3px; background: var(--veg-corn); }
+.hero-stamp {
+  top: 22px; right: 22px; width: auto; height: auto; min-width: 118px;
+  padding: 12px 13px; border-radius: 2px; transform: none;
+  align-items: flex-start; background: var(--veg-corn); color: var(--veg-forest);
+  box-shadow: 4px 4px 0 rgba(23, 61, 50, .22); font-size: 8px;
+}
+.hero-stamp strong { font-size: 17px; line-height: 1.05; }
+.hero-float-note { left: 18px; bottom: 56px; border-radius: 2px; background: var(--veg-forest); color: #fffef7; box-shadow: 5px 5px 0 rgba(23, 61, 50, .17); }
+.float-note-number { color: var(--veg-corn); }
+.atlas-intro-strip {
+  background: #f6f3e7; border-bottom: 1px solid #d6deca;
+  padding: 24px clamp(24px, 4.4vw, 72px);
+}
+.atlas-intro-strip > div > strong { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.atlas-intro-strip p { color: #59685a; font-size: 12px; line-height: 1.8; }
+
+/* Shared section rhythm: alternate seed-paper and pale crop-green. */
+.section-block { padding: clamp(42px, 5.3vw, 76px) clamp(22px, 4.4vw, 72px); }
+.section-heading-row { align-items: flex-end; margin-bottom: 30px; }
+.section-heading-row h2, .home-tools-strip h2 {
+  color: var(--veg-forest); font-family: var(--serif); font-weight: 600;
+  font-size: clamp(31px, 3vw, 43px); letter-spacing: -.035em; line-height: 1.04;
+}
+.section-heading-row p { color: #667166; font-size: 13px; max-width: 660px; }
+.featured-section { background: #f8f6ed; }
+.family-section { background: #e8edde; border-block: 1px solid #d1dcc6; }
+.learning-section { background: #f8f6ed; }
+.related-section, .related-guides-section { background: #e8edde; border-top: 1px solid #d2ddc8; }
+.outline-link, .text-link, .light-link { color: var(--veg-forest); font-size: 11px; font-weight: 800; }
+.outline-link { padding: 11px 14px; border: 1px solid #b7c7ad; border-radius: 2px; background: #fffef7; }
+.outline-link:hover { border-color: var(--veg-tomato); background: var(--veg-celery); color: var(--veg-forest); }
+.text-link { border-bottom-color: #9ab38e; }
+.text-link:hover { color: var(--veg-tomato); border-color: var(--veg-tomato); }
+.button-primary { border-radius: 2px; background: var(--veg-forest); color: #fffef7; box-shadow: none; padding: 13px 17px; }
+.button-primary:hover { background: var(--veg-tomato); color: white; transform: translateY(-2px); box-shadow: 0 5px 0 rgba(23,61,50,.13); }
+.mini-label { color: var(--veg-fern); }
+.image-label { border-radius: 2px; color: var(--veg-forest); background: #fffef1; }
+
+/* Crop cards: seed-catalogue index rather than rounded fruit-shop cards. */
+.fruit-card-grid { gap: 16px; }
+.fruit-card, .family-tile, .guide-card, .nutrition-card, .region-card, .guide-index-card {
+  border-radius: 2px; box-shadow: none; border-color: #d3ddca; background: #fffef7;
+}
+.fruit-card { border-top: 3px solid var(--veg-fern); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+.fruit-card:hover, .family-tile:hover, .guide-card:hover { transform: translateY(-4px); border-color: var(--veg-fern); box-shadow: 0 10px 24px rgba(24,52,39,.12); }
+.fruit-card-image { aspect-ratio: 1.25 / 1; background: #d9e2ca; }
+.fruit-card-copy { padding: 16px; }
+.card-meta { color: var(--veg-fern); font-size: 9px; }
+.fruit-card h3, .family-tile h3, .guide-card h3, .region-card-copy h3 {
+  color: var(--veg-forest); font-family: var(--serif); font-weight: 600; letter-spacing: -.02em;
+}
+.fruit-card h3 { font-size: 24px; line-height: 1.08; }
+.fruit-card h3 a:hover { color: var(--veg-tomato); }
+.scientific-name, .card-parent { color: #718071; }
+.card-parent a { color: var(--veg-fern); }
+.card-summary { color: #626d62; font-size: 12px; }
+.family-tile { overflow: hidden; }
+.family-tile-photo { height: 160px; background: #dce6cf; }
+.family-tile-copy { padding: 16px; }
+.family-kicker { color: var(--veg-tomato); font-size: 9px; }
+.family-tile h3 { font-size: 24px; }
+.family-tile-copy > p { color: #647164; font-size: 12px; }
+.family-tile-bottom { border-color: #dce3d3; color: var(--veg-fern); }
+.family-tile-bottom b { color: var(--veg-tomato); }
+
+/* Editorial field-note band: split image and green block, square edges. */
+.editorial-band {
+  min-height: 340px; grid-template-columns: minmax(260px, .94fr) minmax(0, 1.06fr);
+  background: var(--veg-forest); color: #fbfaf0;
+}
+.editorial-image { min-height: 340px; }
+.editorial-image:after { background: linear-gradient(90deg, rgba(23,61,50,0), rgba(23,61,50,.35)); }
+.editorial-copy { padding: clamp(32px, 4.6vw, 66px); }
+.editorial-copy h2 { color: #fffdf3; font: 600 clamp(34px, 3.7vw, 52px)/1.04 var(--serif); }
+.editorial-copy p { color: #d5dfd1; font-size: 13px; }
+.editorial-number { color: rgba(231,184,73,.22); }
+.light-link { color: var(--veg-corn); border-color: rgba(231,184,73,.5); }
+.light-link:hover { color: white; border-color: white; }
+.guide-card-grid { gap: 16px; }
+.guide-card { padding: 0; overflow: hidden; }
+.guide-card-image { display: block; aspect-ratio: 1.4 / 1; overflow: hidden; background: #dbe5cf; }
+.guide-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.guide-card:hover .guide-card-image img { transform: scale(1.035); }
+.guide-card-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 16px 17px 18px; }
+.guide-card-top { color: var(--veg-fern); font-size: 9px; }
+.guide-card h3 { font-size: 22px; margin: 12px 0 8px; }
+.guide-card p { color: #647064; font-size: 12px; }
+.guide-card .text-link { margin-top: auto; }
+.guide-card-2, .guide-card-3, .guide-card-4 { background: #fffef7; }
+.home-tools-strip { background: #e8edde; border-top: 1px solid #d0dbc5; }
+.home-tools-strip h2 { font-size: 27px; }
+.home-tools-strip > a { border-color: #cbd6bf; }
+.home-tools-strip > a strong { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.home-tools-strip > a span { color: #687568; }
+.home-tools-strip > a b { color: var(--veg-tomato); }
+.home-tools-strip > a:hover strong { color: var(--veg-fern); }
+
+/* Category and detail heroes use seed paper, clear dividers and harvest accents. */
+.page-hero, .page-hero-compact, .page-hero-simple {
+  background: #e7ecdd; border-top: 4px solid var(--veg-fern);
+  padding: clamp(32px, 4vw, 58px) clamp(24px, 4.5vw, 70px);
+}
+.page-hero h1, .page-hero-simple h1, .error-page h1 {
+  color: var(--veg-forest); font-family: var(--serif); font-weight: 600;
+  letter-spacing: -.04em; font-size: clamp(41px, 4.4vw, 64px);
+}
+.page-hero h1 em, .error-page h1 em { color: var(--veg-tomato); }
+.page-hero p { color: #5e6b5e; font-size: 13px; line-height: 1.85; }
+.page-hero-side-image { border-radius: 2px; background: #d5e1ca; }
+.hero-side-note { background: var(--veg-corn); border-bottom-color: var(--veg-tomato); }
+.hero-side-note > span { color: var(--veg-forest); }
+.hero-side-note p { color: #425344; }
+.hero-inline-stats > span { color: #667568; border-color: #c9d5be; }
+.hero-inline-stats strong, .simple-hero-side { color: var(--veg-forest); }
+.big-serif-mark { color: var(--veg-fern); }
+.side-rule { background: var(--veg-tomato); }
+.ambient-landscape-banner { height: clamp(130px, 17vw, 210px); background: var(--veg-forest); }
+.ambient-landscape-banner img { filter: saturate(.9) contrast(1.02); }
+.ambient-landscape-overlay { background: linear-gradient(90deg, rgba(18, 54, 40, .7), rgba(18,54,40,.05) 78%), linear-gradient(0deg, rgba(18,54,40,.18), transparent 70%); }
+.ambient-landscape-banner > span { color: #fffdf4; left: clamp(24px,4.5vw,70px); letter-spacing: .16em; }
+.breadcrumb-row { background: #f8f6ed; color: #768273; border-color: #dbe1d5; }
+.breadcrumb-row a { color: var(--veg-fern); }
+
+/* Catalogue search, filters, tables and utilitarian controls. */
+.filter-panel, .compare-controls, .search-controls {
+  border: 1px solid #d1dbc8; border-radius: 2px; background: #fffef7; box-shadow: 0 5px 16px rgba(25,52,36,.05);
+}
+.filter-panel label, .compare-controls label { color: #566854; }
+.filter-panel input, .filter-panel select, .compare-controls select, .season-controls select, .inline-search input {
+  border: 1px solid #cdd8c4; border-radius: 2px; background: #fbfbf4; color: var(--veg-forest); outline-color: var(--veg-tomato);
+}
+.filter-panel input:focus, .filter-panel select:focus, .topbar-search input:focus, .hero-search input:focus { box-shadow: inset 0 0 0 1px var(--veg-fern); }
+.filter-reset, .pagination a { color: var(--veg-fern); }
+.pagination { border-color: #d4ddcc; color: #6f7b6e; }
+.pagination a { border-color: #c9d5c0; border-radius: 2px; background: #fffef7; }
+.pagination a:hover { border-color: var(--veg-tomato); background: var(--veg-celery); }
+.results-bar h2, .empty-state h2 { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.results-bar p { color: #738071; }
+.empty-state { border-color: #b8c8b1; background: #f9f8ef; border-radius: 2px; }
+
+/* Crop profile pages: editorial field record, not a fruit-coloured product panel. */
+.fruit-profile-hero {
+  background: #e4ead9; border-top: 4px solid var(--veg-fern);
+  grid-template-columns: minmax(0,1fr) minmax(340px,.88fr);
+  padding: clamp(32px,4vw,58px) clamp(24px,4.5vw,72px);
+}
+.fruit-profile-copy h1, .profile-section h2, .profile-feature h3, .parent-profile-link h3 {
+  color: var(--veg-forest); font-family: var(--serif); font-weight: 600;
+}
+.fruit-profile-copy h1 { font-size: clamp(42px, 4.7vw, 66px); }
+.profile-scientific, .profile-parent { color: #708070; }
+.profile-parent a, .profile-data-card dd a { color: var(--veg-fern); }
+.profile-intro { color: #566858; }
+.profile-tags > * { border: 1px solid #c8d5bd; background: #f4f5ea; border-radius: 2px; color: #566652; }
+.profile-tags a { color: var(--veg-fern); }
+.fruit-profile-visual { grid-template-columns: minmax(0,1fr) 92px; }
+.profile-image-frame { border-radius: 2px; background: #d4dfc7; }
+.image-corner-label { border-radius: 1px; color: var(--veg-forest); background: rgba(255,254,247,.95); }
+.image-corner-label b { color: var(--veg-tomato); }
+.profile-fact-note { background: var(--veg-forest); color: #f5f4e9; border-top: 4px solid var(--veg-corn); }
+.profile-fact-number { color: var(--veg-corn); }
+.profile-fact-note p { color: #d6e0d3; }
+.profile-content-wrap { background: #fffef7; }
+.profile-section { border-color: #dce2d5; }
+.profile-section p, .profile-lead-section > p:first-of-type { color: #58685a; }
+.profile-feature-grid { border-color: #d8dfd1; border-radius: 2px; background: #d8dfd1; }
+.profile-feature { background: #f6f6ed; }
+.profile-feature p { color: #697568; }
+.check-mark { background: var(--veg-celery); color: var(--veg-fern); border-radius: 2px; }
+.editorial-note { border-left-color: var(--veg-tomato); background: #f3edd6; border-radius: 0 2px 2px 0; }
+.editorial-note strong, .profile-data-card dd { color: var(--veg-forest); }
+.editorial-note p { color: #617061; }
+.profile-data-card { background: #f5f5eb; border-color: #d8e0d1; border-radius: 2px; }
+.profile-data-card dl div { border-color: #d9e0d2; }
+.profile-data-card dt { color: #788574; }
+.profile-caution { background: #f7ebd9; border-color: #ead8b9; border-radius: 2px; }
+.profile-caution p { color: #6f6857; }
+.profile-sidebar-links { border-color: #d8e0d1; border-radius: 2px; }
+.profile-sidebar-links > a { border-color: #e4e8dd; color: #556653; }
+.profile-sidebar-links > a span { color: var(--veg-tomato); }
+.parent-profile-link { background: #e8edde; border-color: #d0dbc6; border-radius: 2px; }
+
+/* Science hub: celery-green field note with gold and rust markers. */
+.science-hero {
+  background: #dfe8d4; color: var(--veg-forest);
+  grid-template-columns: minmax(0,1.05fr) minmax(300px,.95fr);
+  padding: clamp(35px,4.8vw,70px) clamp(24px,4.5vw,72px);
+}
+.science-hero h1 { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.science-hero h1 em { color: var(--veg-tomato) !important; }
+.science-hero p { color: #536756; }
+.science-hero .light-link { color: var(--veg-forest); border-color: #9fb698; }
+.science-hero .button-primary { background: var(--veg-forest); color: #fffef7; }
+.science-hero .button-primary:hover { background: var(--veg-tomato); }
+.science-hero-photo { border-radius: 2px; border: 7px solid #f8f6ed; box-shadow: 8px 8px 0 #b9cbaa; background: #cfdcc4; }
+.science-intro-grid h2 { color: var(--veg-forest); }
+.science-intro-grid p { color: #5f6e60; }
+.science-track, .science-track-reverse { background: #f8f6ed; }
+.science-track-reverse { background: #e8edde; }
+.science-track-image { background: #d4dfc8; }
+.science-track-content h2 { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.science-track-content > p { color: #5f6e60; }
+.science-guide-list { border-top-color: #cad7c1; }
+.science-guide-list a { color: var(--veg-forest); border-bottom-color: #cad7c1; }
+.science-guide-list a b { color: var(--veg-tomato); }
+.science-field-note { background: var(--veg-forest); color: #fffdf3; }
+.science-field-note h2 { color: #fffdf3; font-family: var(--serif); font-weight: 600; }
+.science-field-note p { color: #dbe4d6; }
+.science-field-note .light-link { color: var(--veg-corn); }
+.science-hero-photo img { border-radius: 0; }
+
+/* Learning library and article pages: field-note typography and split hero. */
+.guides-hero, .guide-detail-editorial { background: #f5f4e9; }
+.guide-article-hero-copy h1, .guide-detail-editorial .longform-body h2 { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.guide-article-hero-copy .eyebrow { color: var(--veg-tomato); }
+.guide-article-hero-photo { border-radius: 2px; background: #dce6cf; box-shadow: 8px 8px 0 #c8d7bb; }
+.guide-article-hero-photo::after { background: linear-gradient(0deg, rgba(20,55,39,.45), transparent 42%); }
+.guide-detail-editorial .longform-toc a { color: #586858; }
+.guide-detail-editorial .longform-toc a:hover { color: var(--veg-tomato); }
+.guide-detail-editorial .longform-toc a:focus-visible, .guide-detail-editorial .longform-body a:focus-visible { outline-color: var(--veg-tomato); }
+.guide-index-card { border-radius: 2px; }
+.guide-index-number, .longform-section-no { color: var(--veg-tomato); font-family: var(--serif); }
+.guide-index-copy h3 { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.longform-page { background: #fffef7; }
+.longform-header { border-color: #d8e0d2; }
+.longform-header h1 { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.longform-deck { color: #5e6d5e; }
+.longform-meta { color: #7c8979; }
+.longform-layout { gap: clamp(25px,4vw,50px); }
+.longform-toc a { color: #5d6c5d; border-color: #dce3d6; }
+.longform-toc a:hover { color: var(--veg-tomato); }
+.longform-toc a:focus-visible { outline-color: var(--veg-tomato); }
+.longform-body section { border-color: #dce3d6; }
+.longform-body h2 { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.longform-body p { color: #59695c; }
+
+/* Tools, taxonomy and glossary. */
+.season-panel.is-active { background: #e6ecda; border-color: #cbd9bf; }
+.season-panel-head h3, .split-information h2, .season-tool-intro h2, .storage-feature h2, .grow-choice-copy h2 { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.season-fruit-tags a { border-radius: 2px; border-color: #c5d3bb; background: #fffef7; color: var(--veg-forest); }
+.season-fruit-tags a:hover { background: var(--veg-celery); border-color: var(--veg-fern); }
+.nutrition-feature, .storage-feature, .grow-choices { background: var(--veg-forest); }
+.nutrition-card { border-radius: 2px; background: #fffef7; border-color: #d5dfcc; }
+.nutrition-card h3 { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.nutrition-index { color: var(--veg-tomato); }
+.storage-step { border-radius: 2px; background: #fffef7; border-color: #d5dfcc; }
+.storage-step h3, .grow-question-grid h3, .catalogue-type-grid h3 { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.grow-question-grid article, .catalogue-type-grid article { background: #fffef7; border: 1px solid #d5dfcc; border-radius: 2px; }
+.four-rule-grid h3 { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.region-card { border-radius: 2px; border-color: #d5dfcc; }
+.region-card-copy h3 { color: var(--veg-forest); }
+.region-examples a { background: #e5ecd9; color: var(--veg-forest); border-radius: 2px; }
+.glossary-row h3, .glossary-detail-panel h1 { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.glossary-letter, .glossary-detail-letter { color: var(--veg-fern); }
+.glossary-detail-panel { background: #e5ebda; border-radius: 2px; }
+.compare-fruit-heading h2 { color: var(--veg-forest); font-family: var(--serif); font-weight: 600; }
+.compare-middle-label { color: var(--veg-tomato); }
+.comparison-table { border-color: #d5dfcc; }
+.comparison-table th { background: #e8edde; color: var(--veg-forest); }
+.comparison-table td { border-color: #dce3d6; }
+
+/* Permanent site footer: forest-ink, harvest-gold labels, clean columns. */
+.site-footer {
+  display: block; margin-top: auto; padding: 44px clamp(22px,4.5vw,72px) 18px;
+  background: var(--veg-forest); color: #f8f8ec; border-top: 5px solid var(--veg-corn);
+}
+.footer-main {
+  display: grid; grid-template-columns: minmax(230px,1.55fr) repeat(3,minmax(125px,.8fr));
+  gap: clamp(24px,4vw,58px); max-width: var(--veg-content-width); margin: 0 auto; padding-bottom: 32px;
+}
+.footer-brand { color: #fffef4; font-size: 13px; letter-spacing: .13em; font-weight: 800; }
+.footer-brand span { color: #d0dfc8; font-size: 11px; letter-spacing: .01em; }
+.footer-brand-block p { color: #d4dfd1; font-size: 12px; line-height: 1.8; }
+.footer-link-column h2 { color: var(--veg-corn); font-size: 10px; letter-spacing: .13em; }
+.footer-link-column a { color: #e7ede0; font-size: 12px; }
+.footer-link-column a:hover { color: var(--veg-corn); }
+.footer-bottom { border-color: rgba(231,237,224,.2); color: #c3d2c1; }
+.footer-bottom a { color: var(--veg-corn); }
+
+/* Keep motion gentle and consistent with the field-guide design. */
+.fruit-card, .family-tile, .guide-card, .outline-link, .button-primary, .side-link, .sidebar-group > summary { transition-duration: .18s; }
+img { image-rendering: auto; }
+
+/* Responsive finish: tablet and phone rules follow the legacy structural rules. */
+@media (max-width: 1100px) {
+  .topbar { gap: 13px; padding-inline: 18px; }
+  .brand-lockup { min-width: 175px; }
+  .topbar-links { gap: 13px; }
+  .topbar-search { width: 190px; min-width: 160px; }
+  .footer-main { grid-template-columns: minmax(190px,1.3fr) repeat(3,minmax(105px,.8fr)); gap: 22px; }
+}
+@media (min-width: 701px) and (max-width: 980px) {
+  .topbar { height: 74px; }
+  .topbar-links { display: none; }
+  .brand-lockup { flex: 1 1 auto; min-width: 0; }
+  .topbar-search { flex: 0 1 260px; width: 260px; min-width: 170px; }
+  .app-frame { display: block; min-height: calc(100vh - 74px); }
+  .sidebar { top: 74px; width: min(320px,88vw); max-width: 88vw; }
+  .sidebar-hidden .sidebar { width: min(320px,88vw); max-width: 88vw; }
+  .sidebar-scrim { inset: 74px 0 0; }
+  .home-hero { grid-template-columns: minmax(0,1.05fr) minmax(280px,.95fr); }
+  .hero-copy { padding: 34px 26px; }
+  .hero-copy h1 { font-size: clamp(42px,5.8vw,60px); }
+  .hero-visual { min-height: 330px; max-height: 360px; }
+  .hero-photo-frame img { min-height: 330px; max-height: 360px; }
+  .fruit-profile-hero { grid-template-columns: minmax(0,1fr) minmax(260px,.85fr); gap: 22px; }
+  .profile-content-wrap { grid-template-columns: minmax(0,1fr) 220px; gap: 24px; }
+  .footer-main { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .footer-brand-block { grid-column: 1 / -1; max-width: 620px; }
+}
+@media (max-width: 700px) {
+  .topbar { height: 66px; gap: 9px; padding-inline: 12px; }
+  .menu-toggle { width: 38px; height: 38px; flex-basis: 38px; }
+  .brand-lockup { flex: 1 1 auto; min-width: 0; gap: 7px; }
+  .brand-mark { width: 34px; height: 34px; flex-basis: 34px; font-size: 22px; }
+  .brand-words strong { font-size: 10px; letter-spacing: .08em; }
+  .brand-words small { font-size: 9px; margin-top: 2px; }
+  .topbar-links { display: none; }
+  .topbar-search { width: clamp(112px,34vw,185px); min-width: 105px; height: 37px; flex: 0 1 auto; }
+  .topbar-search input { font-size: 11px; padding-inline: 7px; }
+  .topbar-search button { padding-inline: 8px; font-size: 10px; }
+  .app-frame { display: block; min-height: calc(100vh - 66px); }
+  .sidebar { top: 66px; width: min(320px,88vw); max-width: 88vw; padding: 19px 15px 24px; }
+  .sidebar-hidden .sidebar { width: min(320px,88vw); max-width: 88vw; padding: 19px 15px 24px; }
+  .sidebar-scrim { inset: 66px 0 0; }
+  .main-content { overflow: clip; }
+  .home-hero { display: flex; flex-direction: column; }
+  .hero-copy { padding: 34px 20px 25px; }
+  .hero-copy h1 { max-width: 12ch; font-size: clamp(42px,11vw,56px); }
+  .hero-deck { font-size: 13px; }
+  .hero-visual { height: auto; min-height: 0; max-height: none; padding: 0 20px 20px; }
+  .hero-photo-frame { height: clamp(220px,62vw,340px); min-height: 0; }
+  .hero-photo-frame img { height: 100%; min-height: 0; max-height: none; }
+  .hero-stamp { top: 11px; right: 30px; min-width: 96px; padding: 9px 10px; }
+  .hero-stamp strong { font-size: 14px; }
+  .hero-float-note { left: 27px; bottom: 34px; max-width: calc(100% - 54px); padding: 8px 10px; }
+  .atlas-intro-strip { grid-template-columns: minmax(0,1fr); padding: 19px 20px; gap: 12px; }
+  .section-block { padding: 42px 20px; }
+  .section-heading-row { flex-direction: column; align-items: flex-start; gap: 13px; }
+  .section-heading-row h2 { font-size: clamp(29px,7vw,36px); }
+  .featured-grid, .fruit-card-grid, .directory-grid, .related-grid, .family-grid, .family-grid-large, .region-grid, .guide-card-grid, .nutrition-card-grid, .guide-index-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+  .fruit-card-copy, .family-tile-copy, .guide-card-copy { padding: 12px; }
+  .fruit-card h3, .family-tile h3 { font-size: 19px; }
+  .card-summary, .family-tile-copy > p, .guide-card p { font-size: 11px; }
+  .editorial-band { display: flex; flex-direction: column; }
+  .editorial-image { min-height: 220px; }
+  .editorial-image img { position: absolute; }
+  .editorial-copy { padding: 29px 22px 38px; }
+  .editorial-copy h2 { font-size: 36px; }
+  .home-tools-strip { grid-template-columns: 1fr; padding: 23px 20px; gap: 0; }
+  .home-tools-strip > a { border-left: 0; border-top: 1px solid #cbd6bf; padding: 14px 24px 14px 0; }
+  .home-tools-strip > a strong { font-size: 20px; }
+  .page-hero, .page-hero-compact, .page-hero-simple { display: block; padding: 31px 20px 27px; }
+  .page-hero h1 { font-size: clamp(36px,10vw,48px); }
+  .page-hero-side { margin-top: 20px; grid-template-columns: minmax(0,1fr) 92px; }
+  .fruit-profile-hero { display: flex; flex-direction: column; gap: 22px; padding: 31px 20px 24px; }
+  .fruit-profile-copy h1 { font-size: clamp(39px,10vw,50px); }
+  .fruit-profile-visual { width: 100%; min-height: 0; grid-template-columns: minmax(0,1fr) 76px; }
+  .profile-image-frame, .profile-image-frame img { min-height: 250px; max-height: 330px; }
+  .profile-content-wrap { display: flex; flex-direction: column; padding: 35px 20px; gap: 28px; }
+  .profile-sidebar { position: static; width: 100%; }
+  .science-hero { grid-template-columns: minmax(0,1fr); padding: 31px 20px; gap: 23px; }
+  .science-hero h1 { font-size: clamp(38px,10vw,48px); }
+  .science-hero-photo { width: min(100%,320px); aspect-ratio: 1/1; min-height: 0; justify-self: center; }
+  .science-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; }
+  .science-track, .science-field-note { grid-template-columns: minmax(0,1fr); }
+  .science-track .science-track-image, .science-track .science-track-content { order: initial; }
+  .science-track-image, .science-track-image img { min-height: 240px; max-height: 330px; }
+  .science-track-content, .science-field-note > div:last-child { padding: 27px 20px; }
+  .longform-page { padding: 0 20px 38px; }
+  .longform-header { padding: 31px 0 22px; }
+  .longform-header h1 { font-size: clamp(36px,10vw,47px); }
+  .longform-layout { grid-template-columns: minmax(0,1fr); gap: 18px; padding-top: 24px; }
+  .longform-toc { position: static; display: flex; flex-wrap: wrap; gap: 7px; }
+  .longform-toc .eyebrow { flex-basis: 100%; }
+  .longform-toc a { padding: 7px 9px; border: 1px solid #d4ddcc; background: #f5f5eb; border-radius: 2px; }
+  .filter-panel { grid-template-columns: 1fr 1fr; gap: 11px; padding: 13px; }
+  .filter-panel .filter-search { grid-column: 1/-1; }
+  .filter-panel .button-primary, .filter-reset { grid-column: 1/-1; justify-self: start; }
+  .compare-controls { grid-template-columns: minmax(0,1fr); }
+  .compare-hero-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+  .comparison-table { min-width: 560px; }
+  .site-footer { padding: 29px 20px calc(18px + env(safe-area-inset-bottom)); }
+  .footer-main { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 23px 15px; }
+  .footer-brand-block { grid-column: 1/-1; max-width: none; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 390px) {
+  .brand-words small { display: none; }
+  .topbar-search { width: 112px; min-width: 96px; }
+  .topbar-search input { width: 68px; }
+  .topbar-search button { padding-inline: 6px; }
+  .featured-grid, .fruit-card-grid, .directory-grid, .related-grid, .family-grid, .family-grid-large, .region-grid, .guide-card-grid, .nutrition-card-grid { grid-template-columns: minmax(0,1fr); }
+  .fruit-card-image { aspect-ratio: 1.5/1; }
+  .filter-panel { grid-template-columns: minmax(0,1fr); }
+  .filter-panel > * { grid-column: 1/-1; }
+  .profile-feature-grid, .compare-hero-grid { grid-template-columns: minmax(0,1fr); }
+  .footer-main { grid-template-columns: minmax(0,1fr); }
+  .footer-brand-block { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

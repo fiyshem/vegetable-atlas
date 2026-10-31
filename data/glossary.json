@@ -1,0 +1,222 @@
+[
+  {
+    "slug": "allelopathy",
+    "term": "Allelopathy",
+    "definition": "Chemical effects one plant has on another organism through compounds released into its environment."
+  },
+  {
+    "slug": "annual",
+    "term": "Annual",
+    "definition": "A plant that completes its life cycle from germination to seed production in one growing season."
+  },
+  {
+    "slug": "biennial",
+    "term": "Biennial",
+    "definition": "A plant that usually grows vegetatively in the first year and flowers or sets seed in the second."
+  },
+  {
+    "slug": "bolting",
+    "term": "Bolting",
+    "definition": "Premature stem elongation and flowering, often triggered by temperature, age or day length."
+  },
+  {
+    "slug": "cation-exchange-capacity",
+    "term": "Cation exchange capacity",
+    "definition": "A measure of soil capacity to hold positively charged nutrient ions."
+  },
+  {
+    "slug": "chlorophyll",
+    "term": "Chlorophyll",
+    "definition": "Green pigments that capture light energy for photosynthesis."
+  },
+  {
+    "slug": "cotyledon",
+    "term": "Cotyledon",
+    "definition": "An embryonic seed leaf that may store or transfer food to a developing seedling."
+  },
+  {
+    "slug": "cultivar",
+    "term": "Cultivar",
+    "definition": "A selected cultivated plant variety maintained for identifiable characteristics."
+  },
+  {
+    "slug": "damping-off",
+    "term": "Damping-off",
+    "definition": "Seedling collapse caused by soilborne pathogens under favourable disease conditions."
+  },
+  {
+    "slug": "direct-sowing",
+    "term": "Direct sowing",
+    "definition": "Planting seeds in the bed or final growing position rather than starting them in trays."
+  },
+  {
+    "slug": "drip-irrigation",
+    "term": "Drip irrigation",
+    "definition": "A watering method that delivers water slowly near plant roots."
+  },
+  {
+    "slug": "edible-organ",
+    "term": "Edible organ",
+    "definition": "The plant structure harvested for food, such as a leaf, root, stem, flower, pod or seed."
+  },
+  {
+    "slug": "evapotranspiration",
+    "term": "Evapotranspiration",
+    "definition": "Combined water loss from soil evaporation and plant transpiration."
+  },
+  {
+    "slug": "fertigation",
+    "term": "Fertigation",
+    "definition": "Applying dissolved fertiliser through an irrigation system."
+  },
+  {
+    "slug": "field-capacity",
+    "term": "Field capacity",
+    "definition": "The soil-water content after excess gravitational water has drained away."
+  },
+  {
+    "slug": "germination",
+    "term": "Germination",
+    "definition": "The process by which a viable seed resumes growth and develops into a seedling."
+  },
+  {
+    "slug": "grafting",
+    "term": "Grafting",
+    "definition": "Joining plant tissues so they grow as one plant, sometimes to combine a rootstock and a selected shoot."
+  },
+  {
+    "slug": "hardening-off",
+    "term": "Hardening off",
+    "definition": "Gradually acclimating indoor-grown seedlings to outdoor light, wind and temperature."
+  },
+  {
+    "slug": "hybrid",
+    "term": "Hybrid",
+    "definition": "Offspring produced by crossing genetically distinct parent lines; the term has more than one horticultural use."
+  },
+  {
+    "slug": "integrated-pest-management",
+    "term": "Integrated pest management",
+    "definition": "A prevention-first approach combining monitoring, identification, cultural practices and carefully chosen controls."
+  },
+  {
+    "slug": "landrace",
+    "term": "Landrace",
+    "definition": "A locally adapted, genetically diverse cultivated population shaped by farmer selection and environment."
+  },
+  {
+    "slug": "macronutrient",
+    "term": "Macronutrient",
+    "definition": "A nutrient required by plants in relatively large amounts, such as nitrogen, phosphorus or potassium."
+  },
+  {
+    "slug": "micronutrient",
+    "term": "Micronutrient",
+    "definition": "An element needed in small amounts, for example iron, zinc, boron or manganese."
+  },
+  {
+    "slug": "mulch",
+    "term": "Mulch",
+    "definition": "Material placed on the soil surface to influence moisture, weeds, temperature or soil condition."
+  },
+  {
+    "slug": "mycorrhiza",
+    "term": "Mycorrhiza",
+    "definition": "A symbiotic association between fungi and plant roots that can affect nutrient and water acquisition."
+  },
+  {
+    "slug": "photoperiod",
+    "term": "Photoperiod",
+    "definition": "The duration of light and darkness in a 24-hour cycle."
+  },
+  {
+    "slug": "photosynthesis",
+    "term": "Photosynthesis",
+    "definition": "The process by which plants use light energy to make sugars from carbon dioxide and water."
+  },
+  {
+    "slug": "ph",
+    "term": "pH",
+    "definition": "A measure of acidity or alkalinity that affects soil chemistry and nutrient availability."
+  },
+  {
+    "slug": "pollination",
+    "term": "Pollination",
+    "definition": "Transfer of pollen to a receptive stigma or equivalent floral structure."
+  },
+  {
+    "slug": "pricking-out",
+    "term": "Pricking out",
+    "definition": "Moving small seedlings from a dense sowing tray into individual spaces for further growth."
+  },
+  {
+    "slug": "root-zone",
+    "term": "Root zone",
+    "definition": "The soil volume explored by active roots for water, oxygen and nutrients."
+  },
+  {
+    "slug": "rotational-cropping",
+    "term": "Rotational cropping",
+    "definition": "Changing crop families or crop types across growing seasons to manage disease, pests and soil use."
+  },
+  {
+    "slug": "salinity",
+    "term": "Salinity",
+    "definition": "The concentration of dissolved salts in soil or irrigation water."
+  },
+  {
+    "slug": "seed-viability",
+    "term": "Seed viability",
+    "definition": "The capacity of a seed to germinate under suitable conditions."
+  },
+  {
+    "slug": "soil-aggregation",
+    "term": "Soil aggregation",
+    "definition": "The arrangement of soil particles into structural units that influence pore space and water movement."
+  },
+  {
+    "slug": "soil-texture",
+    "term": "Soil texture",
+    "definition": "The relative proportions of sand, silt and clay in soil."
+  },
+  {
+    "slug": "stomata",
+    "term": "Stomata",
+    "definition": "Small pores in leaves that regulate gas exchange and water vapour loss."
+  },
+  {
+    "slug": "transplant-shock",
+    "term": "Transplant shock",
+    "definition": "Temporary stress after moving a plant to a new growing environment."
+  },
+  {
+    "slug": "transpiration",
+    "term": "Transpiration",
+    "definition": "Movement of water through a plant and its evaporation from aerial tissues, especially leaves."
+  },
+  {
+    "slug": "vernalisation",
+    "term": "Vernalisation",
+    "definition": "Exposure to prolonged cool conditions that enables flowering in certain plant species."
+  },
+  {
+    "slug": "wilting-point",
+    "term": "Wilting point",
+    "definition": "A soil-water condition at which a plant can no longer regain turgor easily from the soil."
+  },
+  {
+    "slug": "xylem",
+    "term": "Xylem",
+    "definition": "Plant vascular tissue that transports water and dissolved minerals upward from roots."
+  },
+  {
+    "slug": "yield",
+    "term": "Yield",
+    "definition": "The quantity of harvestable produce from a defined area, plant number or production period."
+  },
+  {
+    "slug": "zinc-deficiency",
+    "term": "Zinc deficiency",
+    "definition": "A plant nutrient disorder that can affect growth and leaf development; symptoms overlap with other stresses."
+  }
+]
