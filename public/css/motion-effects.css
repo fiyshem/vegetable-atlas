@@ -26,25 +26,6 @@ html { scroll-behavior: smooth; }
   to { background-position: -130% 0; }
 }
 
-body.motion-enhanced .main-content {
-  animation: vegetable-page-arrive 460ms var(--motion-ease) both;
-}
-
-/* Scroll reveals are only activated by JS when IntersectionObserver is available. */
-body.motion-enhanced [data-motion-reveal] {
-  opacity: 0;
-  transform: translateY(17px);
-  transition:
-    opacity 520ms var(--motion-ease) var(--motion-delay, 0ms),
-    transform 520ms var(--motion-ease) var(--motion-delay, 0ms);
-  will-change: opacity, transform;
-}
-body.motion-enhanced [data-motion-reveal].is-motion-visible {
-  opacity: 1;
-  transform: translateY(0);
-  will-change: auto;
-}
-
 /* Smooth feedback for navigation, controls and text links. */
 .topbar {
   transition: box-shadow 220ms ease, background-color 220ms ease;
@@ -159,8 +140,7 @@ body.motion-enhanced [data-motion-reveal].is-motion-visible {
   .science-hero-photo img,
   .guide-article-hero-photo img,
   .hero-photo-frame img {
-    transition: transform 700ms var(--motion-ease), filter 450ms ease;
-    will-change: transform;
+    transition: transform 320ms var(--motion-ease);
   }
   .fruit-card:hover .fruit-card-image img,
   .family-tile:hover .family-tile-photo img,
@@ -173,12 +153,10 @@ body.motion-enhanced [data-motion-reveal].is-motion-visible {
   .guide-article-hero-photo:hover img,
   .hero-photo-frame:hover img {
     transform: scale(1.045);
-    filter: saturate(1.04);
   }
 }
 
 /* Image load-in is brief and does not affect the dimensions of the layout. */
-img.is-loaded { animation: fruit-image-arrive 360ms ease-out both; }
 .image-label,
 .hero-side-note,
 .fruit-photo-caption,

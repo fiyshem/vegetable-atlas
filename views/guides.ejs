@@ -23,7 +23,7 @@
     <div class="guide-index-grid">
       <% visibleGuides.forEach(function(guide,index) { %>
         <article class="guide-index-card">
-          <a class="guide-index-image" href="/guide/<%= guide.slug %>" aria-label="Read <%= guide.title %>"><img src="<%= guide.image %>" alt="<%= guide.imageAlt %>" loading="lazy"></a>
+          <a class="guide-index-image" href="/guide/<%= guide.slug %>" aria-label="Read <%= guide.title %>"><img src="<%= guide.image %>" alt="<%= guide.imageAlt %>" loading="lazy" decoding="async"></a>
           <div class="guide-index-copy">
             <div class="guide-card-top"><span><%= guide.category %></span></div>
             <h3><a href="/guide/<%= guide.slug %>"><%= guide.title %></a></h3>

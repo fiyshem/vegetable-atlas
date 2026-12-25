@@ -50,7 +50,8 @@
     if (scrim) scrim.addEventListener('click', closeMobile);
     $$('.side-link').forEach(link => link.addEventListener('click', () => { if (mobileQuery.matches) closeMobile(); }));
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && body.classList.contains('sidebar-open-mobile')) closeMobile(); });
-    window.addEventListener('resize', initialise);
+    // Only re-run when crossing the breakpoint: phone browsers fire resize while scrolling.
+    mobileQuery.addEventListener('change', initialise);
   }
 
   function setupDropdowns() {
@@ -149,6 +150,12 @@
       const titles = [...new Set(batch.map(img => img.dataset.wikiPage).filter(Boolean))];
       const pairs = await Promise.all(titles.map(async title => [title, await fetchWikiImage(title)]));
       const resolved = new Map(pairs.filter(pair => pair[1]));
+      // Decode replacements first so pictures swap without a blank flash.
+      await Promise.all([...resolved.values()].map(source => {
+        const next = new Image();
+        next.src = source;
+        return next.decode().catch(() => {});
+      }));
       batch.forEach(img => {
         const title = img.dataset.wikiPage;
         const source = resolved.get(title);
@@ -301,48 +308,6 @@
   }
 
   function setupMotion() {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || !('IntersectionObserver' in window)) return;
-
-    const revealSelector = [
-      '.hero-copy', '.hero-photo-frame', '.science-hero-copy', '.science-hero-photo',
-      '.page-hero > *', '.guide-article-hero > *', '.longform-header',
-      '.fruit-profile-copy', '.fruit-profile-visual', '.section-heading-row',
-      '.fruit-card', '.family-tile', '.guide-card', '.guide-index-card',
-      '.nutrition-card', '.region-card', '.quick-link-grid > a', '.storage-step',
-      '.grow-question-grid > article', '.profile-feature', '.profile-section',
-      '.science-track-image', '.science-track-content', '.science-field-note-image',
-      '.science-field-note > div:not(.science-field-note-image)', '.glossary-row',
-      '.catalogue-type-grid > article', '.four-rule-grid > *', '.plain-two-column > *',
-      '.compare-fruit-heading', '.editorial-band > *', '.home-tools-strip > *',
-      '.guide-library-filter', '.results-bar', '.filter-panel', '.season-panel.is-active',
-      '.storage-feature', '.grow-choices', '.nutrition-feature', '.longform-body > section'
-    ].join(',');
-
-    const nodes = $$(revealSelector).filter((element, index, all) =>
-      all.indexOf(element) === index && !element.closest('[hidden], [aria-hidden="true"]')
-    );
-    if (!nodes.length) return;
-
-    const siblingCounts = new Map();
-    nodes.forEach(element => {
-      const parent = element.parentElement;
-      const delayIndex = siblingCounts.get(parent) || 0;
-      siblingCounts.set(parent, delayIndex + 1);
-      element.setAttribute('data-motion-reveal', '');
-      element.style.setProperty('--motion-delay', `${Math.min(delayIndex, 5) * 48}ms`);
-    });
-
-    document.body.classList.add('motion-enhanced');
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-motion-visible');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
-    nodes.forEach(element => observer.observe(element));
-
     // Keep the header feedback subtle and avoid doing layout work on every scroll tick.
     const topbar = $('.topbar');
     if (topbar) {
@@ -358,6 +323,33 @@
       }, { passive: true });
       updateTopbar();
     }
+  }
+
+  // Fetch the next page as soon as someone shows intent, so clicks feel instant.
+  function setupPrefetch() {
+    if (navigator.connection?.saveData) return;
+    const done = new Set();
+    const prefetch = event => {
+      const link = event.target.closest?.('a[href]');
+      if (!link || link.origin !== location.origin || link.hasAttribute('download')) return;
+      const url = link.pathname + link.search;
+      if (url === location.pathname + location.search || /^\/(api|data)\//.test(url) || done.has(url) || done.size > 30) return;
+      done.add(url);
+      document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: url }));
+    };
+    document.addEventListener('pointerover', prefetch, { passive: true });
+    document.addEventListener('touchstart', prefetch, { passive: true });
+  }
+
+  // Keep the sidebar where the reader left it between pages.
+  function setupSidebarMemory() {
+    const sidebar = $('#siteSidebar');
+    if (!sidebar) return;
+    const key = 'vegetable-atlas-sidebar-scroll';
+    try { sidebar.scrollTop = Number(sessionStorage.getItem(key)) || 0; } catch (_) { /* Storage may be disabled. */ }
+    window.addEventListener('pagehide', () => {
+      try { sessionStorage.setItem(key, String(sidebar.scrollTop)); } catch (_) { /* Storage may be disabled. */ }
+    });
   }
 
   function setupFooterDetails() {
@@ -384,5 +376,7 @@
     setupChecklists();
     setupFooterDetails();
     setupMotion();
+    setupPrefetch();
+    setupSidebarMemory();
   });
 })();
